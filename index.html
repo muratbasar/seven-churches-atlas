@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seven Churches Atlas | Reading guide</title>
+    <meta
+      name="description"
+      content="Find the seven churches of Revelation on a regional map, match ancient cities with modern towns and follow the passages in order."
+    />
+    <link rel="canonical" href="https://muratbasar.github.io/seven-churches-atlas/" />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#794470" />
+          <path d="M9 31L16 16L31 9L24 24Z" fill="none" stroke="white" stroke-width="1.6" />
+          <path d="M16 16L31 9L24 24Z" fill="white" />
+          <circle cx="20" cy="20" r="2.3" fill="#794470" />
+        </svg>
+        <span>Western Türkiye · Reading guide</span>
+      </div>
+      <nav aria-label="Project" class="tools">
+        <a href="https://github.com/muratbasar/seven-churches-atlas">GitHub</a
+        ><button type="button" id="print-plan" class="secondary">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            aria-hidden="true"
+            stroke="currentColor"
+            stroke-width="1.7"
+            fill="none"
+          >
+            <path d="M6 9V3H18V9M6 17H3V9H21V17H18M6 14H18V21H6ZM16 11.5H18" />
+          </svg>
+          Print
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Seven Churches Atlas</h1>
+          <p>
+            Find the seven churches of Revelation on a regional map, match ancient cities with
+            modern towns and follow the passages in order.
+          </p>
+        </div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="plate"
+          viewBox="0 0 220 118"
+          aria-hidden="true"
+        >
+          <circle cx="111" cy="59" r="55" fill="var(--soft)" />
+          <path
+            d="M111 32Q71 6 24 23V89Q74 78 111 101Q145 79 198 89V23Q154 7 111 32V101M15 28V97Q59 89 106 107H117Q161 89 207 97V28M39 39Q70 32 94 46M39 50Q70 43 94 57M39 61Q70 54 94 68M129 46Q155 32 182 39M129 57Q155 43 182 50M129 68Q155 54 182 61"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+      <div id="tool">
+        <h2>Trace the seven letters</h2>
+        <p>
+          Follow the order in Revelation 1:11 or choose a chapter. Select a numbered point for a
+          reading prompt and its modern setting.
+        </p>
+        <div class="split atlas-layout">
+          <section class="panel" aria-label="Map of western Türkiye">
+            <div class="row atlas-switch">
+              <label for="atlas-mode">Map labels</label>
+              <select id="atlas-mode">
+                <option value="ancient">Ancient names</option>
+                <option value="modern">Modern places</option>
+              </select>
+            </div>
+            <div id="atlas-map">
+              <svg viewBox="0 0 400 400" aria-hidden="true">
+                <defs>
+                  <pattern id="atlas-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M0 40V0H40" fill="none" stroke="currentColor" stroke-opacity=".16" />
+                  </pattern>
+                </defs>
+                <rect width="400" height="400" fill="url(#atlas-grid)" />
+                <g fill="currentColor">
+                  <path d="M368 30L360 52L368 48L376 52Z" />
+                  <text x="368" y="23" text-anchor="middle" font-size="16">N</text>
+                </g>
+                <polyline
+                  id="atlas-line"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-dasharray="6 5"
+                  stroke-width="2"
+                />
+              </svg>
+              <div id="atlas-pins"></div>
+            </div>
+            <p class="muted">
+              The dotted line follows the letters. Points show approximate ancient city areas in
+              western Türkiye. Use local directions for site entrances.
+            </p>
+          </section>
+          <section class="panel" aria-label="Letter reader">
+            <label for="atlas-chapter">Reading selection</label>
+            <select id="atlas-chapter">
+              <option value="all">All seven letters</option>
+              <option value="2">Revelation 2</option>
+              <option value="3">Revelation 3</option>
+            </select>
+            <div aria-live="polite" aria-atomic="true" id="atlas-reading">
+              <p class="eyebrow" id="atlas-ref"></p>
+              <h3 id="atlas-title"></h3>
+              <p id="atlas-location"></p>
+              <p id="atlas-question"></p>
+            </div>
+            <div class="row">
+              <button type="button" id="atlas-prev" class="secondary">Previous</button>
+              <button type="button" id="atlas-next">Next letter</button>
+            </div>
+            <hr />
+            <p id="atlas-summary" class="muted"></p>
+            <button type="button" id="atlas-export">Download GeoJSON</button>
+          </section>
+        </div>
+        <ol id="atlas-print"></ol>
+        <noscript>Enable JavaScript to use the map and export the selected letters.</noscript>
+      </div>
+    </main>
+    <footer>
+      <p>Your selections stay in this tab. Print a copy to keep them.</p>
+      <a href="https://github.com/muratbasar/seven-churches-atlas#planning-references"
+        >Planning references and source code ↗</a
+      >
+    </footer>
+  </body>
+</html>
